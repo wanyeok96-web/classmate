@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>클래스매이트</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <p class="hero-copyright">© 2026 클래스 매이트 | made by 경기 이솔고등학교 교사 이왕혁</p>
+
+      <header class="hero card">
+        <p class="hero-badge">📖 학생 포트폴리오 생성기</p>
+        <h1 class="hero-title">
+          <span class="hero-title-emoji" aria-hidden="true">🔔🤖</span>
+          클래스 매이트
+          <span class="hero-title-emoji hero-title-emoji--end" aria-hidden="true">📝🤝</span>
+        </h1>
+        <p class="hero-desc">기록은 간편하게, 평가는 꼼꼼하게, 정리는 스마트하게.</p>
+      </header>
+
+      <nav class="tab-nav-wrap cm-mate-nav-under-hero">
+        <div class="tab-nav-row">
+          <div class="tab-nav" role="tablist" aria-label="메인 메뉴">
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab-target="office">관리실</button>
+            <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab-target="home">홈</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab-target="classes">클래스 관리</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab-target="performance">수행평가 관리</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab-target="activity">수업활동 관리</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab-target="student-individual">학생 개별 관리</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab-target="portfolio">포트폴리오 생성</button>
+          </div>
+        </div>
+      </nav>
+
+      <main class="tab-panels">
+        <!-- 관리실 -->
+        <section class="tab-panel" data-tab-panel="office" id="panel-office" hidden>
+          <div class="panel-head">
+            <h2>관리실</h2>
+            <p>교사 기본 설정, 클래스 개설·명렬 업로드, 브라우저 로컬 저장·백업을 관리합니다.</p>
+          </div>
+          <div class="cm-settings-stack">
+            <div class="cm-settings-card cm-mgmt-card card">
+              <h3 class="cm-card__title">교사 기본 설정</h3>
+              <form id="teacherForm" class="form-grid cm-form-grid-3">
+                <label class="school-filter-field">
+                  <span class="school-filter-label">학교명</span>
+                  <input class="school-filter-select cm-input-text" id="teacherSchool" type="text" maxlength="60" />
+                </label>
+                <label class="school-filter-field">
+                  <span class="school-filter-label">담당교과</span>
+                  <select class="school-filter-select cm-input-text" id="teacherSubject" required>
+                    <option value="">선택</option>
+                  </select>
+                </label>
+                <label class="school-filter-field">
+                  <span class="school-filter-label">성함</span>
+                  <input class="school-filter-select cm-input-text" id="teacherName" type="text" maxlength="40" required />
+                </label>
+                <div class="cm-form-actions cm-span-2">
+                  <button type="submit" class="primary-btn">저장</button>
+                </div>
+              </form>
+            </div>
+            <div class="cm-settings-card cm-mgmt-card card">
+              <h3 class="cm-card__title">클래스 개설</h3>
+              <p class="cm-settings-note">과목명·수업 장소·학년·반·영역으로 클래스를 등록합니다.</p>
+              <form id="classAddForm" class="form-grid cm-form-grid-2">
+                <label class="school-filter-field">
+                  <span class="school-filter-label">과목명</span>
+                  <input class="school-filter-select cm-input-text" id="classSubject" type="text" maxlength="40" required placeholder="예: 세계시민과 지리" />
+                </label>
+                <label class="school-filter-field">
+                  <span class="school-filter-label">수업장소(교실)</span>
+                  <input class="school-filter-select cm-input-text" id="classRoom" type="text" maxlength="40" required placeholder="예: 301" />
+                </label>
+                <label class="school-filter-field">
+                  <span class="school-filter-label">학년</span>
+                  <input class="school-filter-select cm-input-text" id="classGrade" type="text" maxlength="10" required placeholder="2" />
+                </label>
+                <label class="school-filter-field">
+                  <span class="school-filter-label">반</span>
+                  <input class="school-filter-select cm-input-text" id="classClassNum" type="text" maxlength="10" required placeholder="3" />
+                </label>
+                <label class="school-filter-field cm-span-2">
+                  <span class="school-filter-label">영역</span>
+                  <select class="school-filter-select cm-input-text" id="classArea" required>
+                    <option value="">선택</option>
+                  </select>
+                </label>
+                <div class="cm-form-actions cm-span-2">
+                  <button type="submit" class="primary-btn">클래스 개설</button>
+                </div>
+              </form>
+            </div>
+            <div class="cm-settings-card cm-mgmt-card card">
+              <h3 class="cm-card__title">학생 명렬 업로드</h3>
+              <div class="cm-neis-download-path">
+                <h4 class="cm-neis-download-path__title">다운로드 경로</h4>
+                <p class="cm-neis-download-path__trail">
+                  NEIS → 교과담임 → 학적 → 출결관리 → 교과시간별출석부출력 → 조회 후 저장
+                </p>
+              </div>
+              <form id="officeRosterForm" class="cm-office-roster-form">
+                <label class="school-filter-field">
+                  <span class="school-filter-label">클래스 선택</span>
+                  <select class="school-filter-select cm-input-text" id="officeRosterClassSelect" required></select>
+                </label>
+                <label class="school-filter-field">
+                  <span class="school-filter-label">명렬 파일</span>
+                  <span class="cm-office-roster-file-row">
+                    <label class="btn-secondary cm-file-label">
+                      파일 선택
+                      <input type="file" id="officeRosterExcelImport" accept=".xlsx,.xls,.csv" hidden />
+                    </label>
+                    <span class="cm-office-roster-file-name" id="officeRosterFileName" aria-live="polite">선택된 파일 없음</span>
+                  </span>
+                </label>
+                <div class="cm-form-actions">
+                  <button type="submit" class="primary-btn">저장</button>
+                </div>
+              </form>
+            </div>
+            <div class="cm-settings-card cm-mgmt-card card">
+              <h3 class="cm-card__title">교사 시간표</h3>
+              <p class="cm-settings-note">월~금·1~7교시 칸마다 개설된 클래스를 선택하면 홈 「오늘의 수업」에 반영됩니다.</p>
+              <div id="teacherTimetableHost" class="cm-office-tt-host"></div>
+              <div class="cm-form-actions">
+                <button type="button" class="primary-btn" id="btnSaveTimetable">시간표 저장</button>
+              </div>
+            </div>
+            <div class="cm-settings-card cm-mgmt-card card">
+              <h3 class="cm-card__title">데이터 관리</h3>
+              <p class="cm-settings-note">
+                클래스매이트에 입력·업로드한 모든 정보(명렬, 관찰, 평가, 스캔 PDF 등)는
+                <strong>이 브라우저·이 기기</strong>에만 저장됩니다. 서버로 전송되지 않습니다.
+                다른 PC·브라우저로 옮기거나 안전하게 보관하려면 <strong>전체 백업(ZIP)</strong>을 사용하세요.
+              </p>
+              <div id="storageStatusHost" class="cm-storage-status-host" aria-live="polite"></div>
+              <div class="cm-toolbar cm-toolbar--wrap">
+                <button type="button" class="primary-btn" id="btnExportFullBackup">전체 백업 다운로드 (기록 + PDF)</button>
+                <button type="button" class="btn-secondary" id="btnExportJson">가벼운 백업 (JSON만)</button>
+                <label class="btn-secondary cm-file-label">
+                  백업 복원
+                  <input type="file" id="importBackupFile" accept=".zip,application/zip,.json,application/json" hidden />
+                </label>
+              </div>
+              <p class="cm-settings-note cm-settings-note--spaced">
+                전체 백업(ZIP)에는 스캔 PDF가 포함됩니다. 가벼운 백업(JSON)은 글자 기록만 있으며 PDF는 복원 후 다시 업로드해야 합니다.
+              </p>
+              <p class="cm-settings-note cm-settings-note--spaced">저장된 데이터가 모두 삭제됩니다.</p>
+              <button type="button" class="btn-danger" id="btnResetAll">전체 삭제…</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 홈 -->
+        <section class="tab-panel is-active" data-tab-panel="home" id="panel-home">
+          <div class="panel-head cm-home-welcome">
+            <h2 id="homeGreeting" class="cm-home-panel-title">선생님, 좋은 하루 되세요.</h2>
+            <p id="homeDateLine"></p>
+          </div>
+          <div class="cm-mate-home-stack">
+            <div class="card cm-card cm-mate-home-lessons-card">
+              <h3 class="cm-card__title">오늘의 수업</h3>
+              <div id="homeTodayClassesHost" class="cm-home-today-table-host"></div>
+            </div>
+            <div class="card cm-card cm-mate-home-cal-card">
+              <div class="cm-home-cal-toolbar">
+                <button type="button" class="btn-secondary cm-home-cal-nav" id="homeCalPrev" aria-label="이전 달">◀</button>
+                <h3 class="cm-home-cal-title" id="homeCalTitle">—</h3>
+                <button type="button" class="btn-secondary cm-home-cal-nav" id="homeCalNext" aria-label="다음 달">▶</button>
+                <button type="button" class="primary-btn cm-home-cal-today" id="homeCalToday">오늘</button>
+              </div>
+              <div id="homeCalendarHost" class="cm-home-cal-host" role="grid" aria-label="월 달력"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 클래스 관리 -->
+        <section class="tab-panel" data-tab-panel="classes" id="panel-classes" hidden>
+          <div class="panel-head">
+            <h2>클래스 관리</h2>
+            <p>과목별로 개설된 클래스(학년·반)를 한눈에 확인합니다. 명단 업로드는 관리실에서 합니다.</p>
+          </div>
+          <div class="card cm-card cm-mate-class-list-card">
+            <h3 class="cm-card__title">클래스 목록</h3>
+            <p class="cm-settings-note">클래스를 누르면 아래에 학생 명단이 열리고, 같은 클래스를 다시 누르면 닫힙니다.</p>
+            <div id="classListHost" class="cm-mate-class-by-subject" role="list"></div>
+            <p class="cm-empty-hint" id="classEmptyHint" hidden>아직 개설된 클래스가 없습니다. 관리실에서 클래스를 개설하세요.</p>
+          </div>
+          <div id="classStudentDetailCard" class="card cm-card cm-roster-work cm-roster-work--indexed cm-mate-student-detail" hidden>
+            <div class="cm-roster-index-row" role="tablist" aria-label="클래스 관리 구역">
+              <button type="button" class="cm-roster-index-tab is-active" role="tab" data-class-detail-panel="roster" id="classDetailTabRoster" aria-selected="true" aria-controls="classDetailPanelRoster">—</button>
+              <button type="button" class="cm-roster-index-tab" role="tab" id="classDetailTabAttendance" data-class-detail-panel="attendance" aria-selected="false" aria-controls="classDetailPanelAttendance">출석관리</button>
+              <button type="button" class="cm-roster-index-tab" role="tab" id="classDetailTabPerformance" data-class-detail-panel="performance" aria-selected="false" aria-controls="classDetailPanelPerformance">수행평가 관리</button>
+              <button type="button" class="cm-roster-index-tab" role="tab" id="classDetailTabIndividual" data-class-detail-panel="individual" aria-selected="false" aria-controls="classDetailPanelIndividual">교사 관찰 기록</button>
+              <button type="button" class="cm-roster-index-tab" role="tab" id="classDetailTabReview" data-class-detail-panel="review" aria-selected="false" aria-controls="classDetailPanelReview">학생총평</button>
+            </div>
+            <div class="cm-roster-index-panel">
+              <div class="cm-roster-section" role="tabpanel" data-class-detail-panel="roster" id="classDetailPanelRoster" aria-labelledby="classDetailTabRoster"></div>
+              <div class="cm-roster-section" role="tabpanel" data-class-detail-panel="attendance" id="classDetailPanelAttendance" aria-labelledby="classDetailTabAttendance" hidden></div>
+              <div class="cm-roster-section" role="tabpanel" data-class-detail-panel="performance" id="classDetailPanelPerformance" aria-labelledby="classDetailTabPerformance" hidden></div>
+              <div class="cm-roster-section" role="tabpanel" data-class-detail-panel="individual" id="classDetailPanelIndividual" aria-labelledby="classDetailTabIndividual" hidden></div>
+              <div class="cm-roster-section" role="tabpanel" data-class-detail-panel="review" id="classDetailPanelReview" aria-labelledby="classDetailTabReview" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 수행평가 관리 -->
+        <section class="tab-panel" data-tab-panel="performance" id="panel-performance" hidden>
+          <div class="panel-head">
+            <h2>수행평가 관리</h2>
+            <p>과목별로 수행평가를 개설하고, 클래스 단위로 스캔한 PDF 결과물을 학생별 쪽수로 나누어 관리합니다.</p>
+          </div>
+          <label class="school-filter-field cm-mate-class-pick">
+            <span class="school-filter-label">과목 선택</span>
+            <select class="school-filter-select cm-input-text" id="perfSubjectSelect">
+              <option value="">과목을 선택하세요</option>
+            </select>
+          </label>
+
+          <div class="cm-mate-perf-stack">
+            <div class="cm-mate-dual-row cm-mate-dual-row--7-3">
+              <div class="card cm-card cm-mate-perf-create-card" id="perfCreateCard">
+                <h3 class="cm-card__title">수행평가 개설</h3>
+                <p class="cm-settings-note" id="perfCreateHint">과목을 선택하면 수행평가를 개설할 수 있습니다.</p>
+                <form id="perfAssessmentAddForm" class="form-grid cm-form-grid-2 cm-mate-perf-add-form">
+                  <label class="school-filter-field cm-span-2">
+                    <span class="school-filter-label">수행평가 명칭</span>
+                    <input class="school-filter-select cm-input-text" id="perfAssessmentTitle" type="text" maxlength="120" required disabled />
+                  </label>
+                  <label class="school-filter-field">
+                    <span class="school-filter-label">총점</span>
+                    <input class="school-filter-select cm-input-text" id="perfAssessmentMaxScore" type="number" min="1" max="1000" step="1" required disabled />
+                  </label>
+                  <label class="school-filter-field cm-span-2">
+                    <span class="school-filter-label">설명</span>
+                    <textarea class="school-filter-select cm-input-text" id="perfAssessmentDescription" rows="3" maxlength="2000" disabled></textarea>
+                  </label>
+                  <div class="cm-form-actions cm-span-2">
+                    <button type="submit" class="primary-btn" id="perfAssessmentSaveBtn" disabled>저장</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card cm-card">
+                <h3 class="cm-card__title">수행평가 목록</h3>
+                <ul id="perfAssessmentListHost" class="cm-mate-perf-assessment-list"></ul>
+                <p class="cm-empty-hint" id="perfAssessmentEmpty" hidden>개설된 수행평가가 없습니다.</p>
+              </div>
+            </div>
+
+            <div class="card cm-card" id="perfUploadCard">
+              <h3 class="cm-card__title">학생 결과물 관리</h3>
+              <p class="cm-settings-note">클래스별로 스캔 PDF를 한 번 올린 뒤, 쪽수 범위로 학생에게 배분합니다.</p>
+              <div class="cm-mate-perf-upload-picks form-grid cm-form-grid-2">
+                <label class="school-filter-field">
+                  <span class="school-filter-label">클래스</span>
+                  <select class="school-filter-select cm-input-text" id="perfUploadClassSelect" disabled>
+                    <option value="">과목을 먼저 선택하세요</option>
+                  </select>
+                </label>
+                <label class="school-filter-field">
+                  <span class="school-filter-label">수행평가</span>
+                  <select class="school-filter-select cm-input-text" id="perfUploadAssessmentSelect" disabled>
+                    <option value="">수행평가를 선택하세요</option>
+                  </select>
+                </label>
+              </div>
+              <div class="cm-mate-perf-pdf-upload" id="perfPdfUploadBlock">
+                <label class="btn-secondary cm-file-label cm-mate-file-btn">
+                  스캔 PDF 업로드
+                  <input type="file" id="perfBulkPdfInput" accept="application/pdf,.pdf" hidden disabled />
+                </label>
+                <p class="cm-settings-note" id="perfPdfMeta" hidden></p>
+              </div>
+              <div id="perfPageAssignHost"></div>
+              <div class="cm-form-actions" id="perfSegmentSaveActions" hidden>
+                <button type="button" class="primary-btn" id="perfSaveSegmentsBtn">쪽수 배분 저장</button>
+                <button type="button" class="btn-danger" id="perfClearPdfBtn">PDF 삭제</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 수업활동 관리 -->
+        <section class="tab-panel" data-tab-panel="activity" id="panel-activity" hidden>
+          <div class="panel-head">
+            <h2>수업활동 관리</h2>
+            <p>과목별로 수업활동을 개설하고, 클래스 스캔 PDF 쪽수 배분·학생별 자료·활동 특기사항을 기록합니다.</p>
+          </div>
+          <label class="school-filter-field cm-mate-class-pick">
+            <span class="school-filter-label">과목 선택</span>
+            <select class="school-filter-select cm-input-text" id="activitySubjectSelect">
+              <option value="">과목을 선택하세요</option>
+            </select>
+          </label>
+
+          <div class="cm-mate-activity-stack">
+            <div class="cm-mate-dual-row cm-mate-dual-row--7-3">
+              <div class="card cm-card cm-mate-activity-create-card" id="activityCreateCard">
+                <h3 class="cm-card__title">수업활동 개설</h3>
+                <p class="cm-settings-note" id="activityCreateHint">과목을 선택하면 수업활동을 개설할 수 있습니다.</p>
+                <form id="activityAddForm" class="form-grid cm-form-grid-2 cm-mate-activity-add-form">
+                  <label class="school-filter-field cm-span-2">
+                    <span class="school-filter-label">활동 명칭</span>
+                    <input class="school-filter-select cm-input-text" id="activityTitle" type="text" maxlength="120" required disabled />
+                  </label>
+                  <label class="school-filter-field cm-span-2">
+                    <span class="school-filter-label">설명</span>
+                    <textarea class="school-filter-select cm-input-text" id="activityDescription" rows="3" maxlength="2000" disabled></textarea>
+                  </label>
+                  <div class="cm-form-actions cm-span-2">
+                    <button type="submit" class="primary-btn" id="activitySaveBtn" disabled>저장</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card cm-card">
+                <h3 class="cm-card__title">수업활동 목록</h3>
+                <ul id="activityListHost" class="cm-mate-activity-list"></ul>
+                <p class="cm-empty-hint" id="activityEmpty" hidden>개설된 수업활동이 없습니다.</p>
+              </div>
+            </div>
+
+            <div class="cm-activity-class-mgmt">
+              <h3 class="cm-section-title">클래스별 수업 활동 관리</h3>
+              <div class="card cm-card cm-activity-picks-card">
+                <div class="cm-mate-activity-record-picks form-grid cm-form-grid-2">
+                  <label class="school-filter-field">
+                    <span class="school-filter-label">클래스</span>
+                    <select class="school-filter-select cm-input-text" id="activityRecordClassSelect" disabled>
+                      <option value="">과목을 먼저 선택하세요</option>
+                    </select>
+                  </label>
+                  <label class="school-filter-field">
+                    <span class="school-filter-label">수업활동</span>
+                    <select class="school-filter-select cm-input-text" id="activityRecordActivitySelect" disabled>
+                      <option value="">수업활동을 선택하세요</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card cm-card" id="activityBulkCard">
+                <h3 class="cm-card__title">스캔 PDF · 쪽수 배분</h3>
+                <p class="cm-settings-note">스캔 PDF를 한 번 올린 뒤, 쪽수 범위로 학생에게 배분합니다.</p>
+                <div class="cm-mate-perf-pdf-upload" id="activityBulkPdfBlock">
+                  <label class="btn-secondary cm-file-label cm-mate-file-btn">
+                    스캔 PDF 업로드
+                    <input type="file" id="activityBulkPdfInput" accept="application/pdf,.pdf" hidden disabled />
+                  </label>
+                  <p class="cm-settings-note" id="activityBulkPdfMeta" hidden></p>
+                </div>
+                <div id="activityPageAssignHost"></div>
+                <div class="cm-form-actions" id="activitySegmentSaveActions" hidden>
+                  <button type="button" class="primary-btn" id="activitySaveSegmentsBtn">쪽수 배분 저장</button>
+                  <button type="button" class="btn-danger" id="activityClearBulkPdfBtn">PDF 삭제</button>
+                </div>
+              </div>
+
+              <div class="card cm-card" id="activityRecordCard">
+                <h3 class="cm-card__title">학생 개별 기록</h3>
+                <p class="cm-settings-note">학생별 개별 PDF와 활동 특기사항을 입력합니다. (스캔 PDF 배분과 별도)</p>
+                <div id="activityStudentRecordsHost"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 학생 개별 관리 -->
+        <section class="tab-panel" data-tab-panel="student-individual" id="panel-student-individual" hidden>
+          <div class="panel-head">
+            <h2>학생 개별 관리</h2>
+            <p>클래스를 선택한 뒤 학생을 고르면, 진로·수행평가·수업활동·총평을 한곳에서 확인·기록합니다.</p>
+          </div>
+          <label class="school-filter-field cm-mate-class-pick">
+            <span class="school-filter-label">클래스 선택</span>
+            <select class="school-filter-select cm-input-text" id="siClassSelect"></select>
+          </label>
+          <div id="studentIndividualListView">
+            <div class="card cm-card">
+              <div class="cm-card__body">
+                <div id="studentIndividualButtonHost" class="cm-student-individual-grid" role="list" aria-label="학생 선택"></div>
+                <p class="cm-empty-hint" id="studentIndividualEmpty" hidden>등록된 학생이 없습니다. 관리실에서 명단을 올려 주세요.</p>
+              </div>
+            </div>
+          </div>
+          <div id="studentIndividualDetailView" hidden>
+            <div id="studentIndividualDetailHost" class="cm-student-individual-detail-host"></div>
+          </div>
+        </section>
+
+        <!-- 포트폴리오 생성 -->
+        <section class="tab-panel" data-tab-panel="portfolio" id="panel-portfolio" hidden>
+          <div class="panel-head">
+            <h2>포트폴리오 생성</h2>
+            <p>클래스를 선택한 뒤 포함할 영역을 고르고 PDF 포트폴리오를 생성합니다.</p>
+          </div>
+          <label class="school-filter-field cm-mate-class-pick">
+            <span class="school-filter-label">클래스 선택</span>
+            <select class="school-filter-select cm-input-text" id="portfolioClassSelect"></select>
+          </label>
+          <div class="cm-pf-stack">
+            <div class="card cm-card">
+              <div class="cm-card__head cm-card__head--block">
+                <h3 class="cm-card__title">기록 입력 현황</h3>
+              </div>
+              <div class="cm-card__body">
+                <p class="cm-pf-status-lead">
+                  학생 개별 관리에 입력한 기본 정보·관찰·수행평가·수업활동·총평 항목의 입력 비율입니다. PDF에도 같은 내용이 반영됩니다.
+                </p>
+                <label class="cm-check cm-pf-status-filter">
+                  <input type="checkbox" id="pfStatusFilterIncomplete" />
+                  <span>미완료만 보기</span>
+                </label>
+                <div id="pfInputStatusHost" class="cm-pf-input-status-grid" role="list"></div>
+              </div>
+            </div>
+            <div class="card cm-card">
+              <div class="cm-card__head cm-card__head--block cm-card__head--pf-prompt">
+                <h3 class="cm-card__title">포트폴리오 생성</h3>
+                <button type="button" class="btn-secondary" id="btnPortfolioAiPromptView">프롬프트 보기</button>
+              </div>
+              <div class="cm-card__body cm-pf-card-body">
+                <div class="cm-pf-grid">
+                  <div class="cm-pf-zone">
+                    <h3 class="cm-pf-zone-title">학생 선택</h3>
+                    <div id="pfStudentListHost" class="cm-pf-student-list" role="group" aria-label="포트폴리오 대상 학생">
+                      <label class="cm-check cm-pf-select-all">
+                        <input type="checkbox" id="pfSelectAllCb" />
+                        <span>전체선택</span>
+                      </label>
+                      <div id="pfStudentRowsHost" class="cm-pf-student-rows"></div>
+                    </div>
+                  </div>
+                  <div class="cm-pf-zone">
+                    <h3 class="cm-pf-zone-title">생성 범위 선택</h3>
+                    <fieldset class="cm-pf-fieldset cm-pf-fieldset--checks" aria-label="포함할 영역">
+                      <label class="cm-check"><input type="checkbox" id="pfIncPerformance" checked /> 수행평가</label>
+                      <label class="cm-check"><input type="checkbox" id="pfIncActivity" checked /> 수업활동</label>
+                      <label class="cm-check"><input type="checkbox" id="pfIncObservations" checked /> 교사 관찰 기록</label>
+                      <label class="cm-check"><input type="checkbox" id="pfIncReview" checked /> 학생 총평</label>
+                    </fieldset>
+                  </div>
+                </div>
+                <div class="cm-toolbar cm-toolbar--portfolio">
+                  <button type="button" class="primary-btn cm-pf-generate-btn" id="btnPortfolioPdf">
+                    <span class="cm-pf-gen-fill" aria-hidden="true"></span>
+                    <span class="cm-pf-gen-label">포트폴리오 생성하기</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-root" id="addStudentModal" hidden>
+      <div class="modal-backdrop" data-close-modal="addStudent"></div>
+      <div class="modal-content card" role="dialog" aria-modal="true" aria-labelledby="addStudentModalTitle">
+        <button type="button" class="modal-close" data-close-modal="addStudent" aria-label="닫기">✕</button>
+        <h3 class="cm-card__title" id="addStudentModalTitle">학생 추가</h3>
+        <p class="cm-modal-lead">전입생 등 명단에 없는 학생을 등록합니다.</p>
+        <form id="addStudentForm" class="form-grid cm-form-grid-2">
+          <input type="hidden" id="addStudentClassId" />
+          <label class="school-filter-field">
+            <span class="school-filter-label">번호</span>
+            <input class="school-filter-select cm-input-text" id="addStudentNo" type="text" maxlength="20" placeholder="예: 15" />
+          </label>
+          <label class="school-filter-field">
+            <span class="school-filter-label">이름</span>
+            <input class="school-filter-select cm-input-text" id="addStudentName" type="text" maxlength="40" required placeholder="학생 이름" />
+          </label>
+          <div class="cm-form-actions cm-span-2">
+            <button type="button" class="btn-secondary" data-close-modal="addStudent">취소</button>
+            <button type="submit" class="primary-btn">추가</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-root" id="activityPdfPreviewModal" hidden>
+      <div class="modal-backdrop" data-close-modal="activityPreview"></div>
+      <div class="modal-content card cm-activity-preview-modal" role="dialog" aria-modal="true" aria-labelledby="activityPdfPreviewTitle">
+        <button type="button" class="modal-close" data-close-modal="activityPreview" aria-label="닫기">✕</button>
+        <h3 class="cm-card__title" id="activityPdfPreviewTitle">학생 PDF</h3>
+        <iframe id="activityPdfPreviewFrame" class="cm-activity-pdf-frame" title="PDF 미리보기"></iframe>
+      </div>
+    </div>
+
+    <div class="modal-root" id="perfPdfPreviewModal" hidden>
+      <div class="modal-backdrop" data-close-modal="perfPreview"></div>
+      <div class="modal-content card cm-perf-preview-modal" role="dialog" aria-modal="true" aria-labelledby="perfPdfPreviewTitle">
+        <button type="button" class="modal-close" data-close-modal="perfPreview" aria-label="닫기">✕</button>
+        <h3 class="cm-card__title" id="perfPdfPreviewTitle">학생 PDF 미리보기</h3>
+        <p class="cm-settings-note" id="perfPdfPreviewRange"></p>
+        <div id="perfPdfPreviewHost" class="cm-perf-preview-pages"></div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="portfolioAiPromptModal" hidden>
+      <div class="modal-backdrop" data-close-modal="pfprompt"></div>
+      <div class="modal-content card modal-content--wide" role="dialog" aria-modal="true" aria-labelledby="portfolioAiPromptModalTitle">
+        <button type="button" class="modal-close" data-close-modal="pfprompt" aria-label="닫기">✕</button>
+        <h3 class="cm-card__title" id="portfolioAiPromptModalTitle">AI 세부능력특기사항 생성 프롬프트</h3>
+        <p class="cm-modal-lead">
+          생성된 포트폴리오 PDF(필요 시 수행평가·수업활동 결과물 스캔 포함)를 생성형 AI에 첨부한 뒤, 아래 프롬프트를 붙여 넣으세요. 맨 위 「교사 입력란」만 채우면 교과명은 본문 전체에 자동 반영됩니다.
+        </p>
+        <pre id="portfolioAiPromptText" class="cm-pf-prompt-pre" tabindex="0"></pre>
+        <div class="cm-modal-actions">
+          <button type="button" class="btn-secondary" data-close-modal="pfprompt">닫기</button>
+          <button type="button" class="primary-btn" id="btnCopyPortfolioAiPrompt">프롬프트 복사</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-root" id="perfAssessmentDetailModal" hidden>
+      <div class="modal-backdrop" data-close-modal="perfAssessmentDetail"></div>
+      <div class="modal-content card" role="dialog" aria-modal="true" aria-labelledby="perfAssessmentDetailModalTitle">
+        <button type="button" class="modal-close" data-close-modal="perfAssessmentDetail" aria-label="닫기">✕</button>
+        <h3 class="cm-card__title" id="perfAssessmentDetailModalTitle">수행평가</h3>
+        <form id="perfAssessmentDetailForm" class="form-grid cm-form-grid-2">
+          <input type="hidden" id="perfAssessmentDetailId" />
+          <label class="school-filter-field">
+            <span class="school-filter-label">총점</span>
+            <input class="school-filter-select cm-input-text" id="perfAssessmentDetailMaxScore" type="number" min="1" max="1000" step="1" required />
+          </label>
+          <label class="school-filter-field cm-span-2">
+            <span class="school-filter-label">설명</span>
+            <textarea class="school-filter-select cm-input-text" id="perfAssessmentDetailDescription" rows="4" maxlength="2000"></textarea>
+          </label>
+          <div class="cm-form-actions cm-span-2 cm-form-actions--split">
+            <button type="button" class="btn-danger" id="perfAssessmentDetailDeleteBtn">삭제</button>
+            <button type="submit" class="primary-btn">저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-root" id="activityDetailModal" hidden>
+      <div class="modal-backdrop" data-close-modal="activityDetail"></div>
+      <div class="modal-content card" role="dialog" aria-modal="true" aria-labelledby="activityDetailModalTitle">
+        <button type="button" class="modal-close" data-close-modal="activityDetail" aria-label="닫기">✕</button>
+        <h3 class="cm-card__title" id="activityDetailModalTitle">수업활동</h3>
+        <form id="activityDetailForm">
+          <input type="hidden" id="activityDetailId" />
+          <label class="school-filter-field">
+            <span class="school-filter-label">설명</span>
+            <textarea class="school-filter-select cm-input-text" id="activityDetailDescription" rows="4" maxlength="2000"></textarea>
+          </label>
+          <div class="cm-form-actions cm-form-actions--split">
+            <button type="button" class="btn-danger" id="activityDetailDeleteBtn">삭제</button>
+            <button type="submit" class="primary-btn">저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-root" id="editClassModal" hidden>
+      <div class="modal-backdrop" data-close-modal="editClass"></div>
+      <div class="modal-content card" role="dialog" aria-modal="true">
+        <button type="button" class="modal-close" data-close-modal="editClass" aria-label="닫기">✕</button>
+        <h3 class="cm-card__title">수업 수정</h3>
+        <form id="editClassForm" class="form-grid cm-form-grid-2">
+          <input type="hidden" id="editClassId" />
+          <label class="school-filter-field">
+            <span class="school-filter-label">과목명</span>
+            <input class="school-filter-select cm-input-text" id="editClassSubject" type="text" maxlength="40" required />
+          </label>
+          <label class="school-filter-field">
+            <span class="school-filter-label">수업장소(교실)</span>
+            <input class="school-filter-select cm-input-text" id="editClassRoom" type="text" maxlength="40" required />
+          </label>
+          <label class="school-filter-field">
+            <span class="school-filter-label">학년</span>
+            <input class="school-filter-select cm-input-text" id="editClassGrade" type="text" maxlength="10" required />
+          </label>
+          <label class="school-filter-field">
+            <span class="school-filter-label">반</span>
+            <input class="school-filter-select cm-input-text" id="editClassClassNum" type="text" maxlength="10" required />
+          </label>
+          <label class="school-filter-field cm-span-2">
+            <span class="school-filter-label">영역</span>
+            <select class="school-filter-select cm-input-text" id="editClassArea" required>
+              <option value="">선택</option>
+            </select>
+          </label>
+          <div class="cm-form-actions cm-span-2">
+            <button type="button" class="btn-secondary" data-close-modal="editClass">취소</button>
+            <button type="submit" class="primary-btn">저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="calEvBackdrop" class="cm-cal-ev-backdrop" hidden aria-hidden="true"></div>
+    <div
+      id="calEvPopover"
+      class="cm-cal-ev-popover"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="calEvPopoverTitle"
+      hidden
+    >
+      <div class="cm-cal-ev-popover-arrow" aria-hidden="true"></div>
+      <div class="cm-cal-ev-popover-card">
+        <h4 id="calEvPopoverTitle" class="cm-cal-ev-popover-title">새 일정</h4>
+        <form id="calEvForm" class="cm-cal-ev-form">
+          <input type="hidden" id="calEvId" name="id" value="" />
+          <input type="hidden" id="calEvDate" name="date" value="" />
+          <label class="cm-cal-ev-label">
+            <span class="cm-cal-ev-label-txt">카테고리</span>
+            <input type="hidden" id="calEvCategory" name="category" value="class" />
+            <div id="calEvCategoryPicker" class="cm-cal-ev-cat-picker" role="listbox" aria-label="카테고리"></div>
+          </label>
+          <label class="cm-cal-ev-allday">
+            <input type="checkbox" id="calEvAllDay" name="allDay" />
+            <span>하루 종일</span>
+          </label>
+          <div id="calEvTimeWrap" class="cm-cal-ev-time-row">
+            <label class="cm-cal-ev-label cm-cal-ev-label--inline">
+              <span class="cm-cal-ev-label-txt">시작</span>
+              <input type="time" id="calEvStart" name="start" class="cm-input-text" />
+            </label>
+            <label class="cm-cal-ev-label cm-cal-ev-label--inline">
+              <span class="cm-cal-ev-label-txt">종료</span>
+              <input type="time" id="calEvEnd" name="end" class="cm-input-text" />
+            </label>
+          </div>
+          <label class="cm-cal-ev-label">
+            <span class="cm-cal-ev-label-txt">제목</span>
+            <input type="text" id="calEvTitle" name="title" class="cm-input-text" maxlength="120" required placeholder="일정 제목" />
+          </label>
+          <label class="cm-cal-ev-label">
+            <span class="cm-cal-ev-label-txt">메모</span>
+            <textarea id="calEvDetail" name="detail" class="cm-input-text" rows="3" maxlength="2000" placeholder="메모·장소·참고 사항"></textarea>
+          </label>
+          <div class="cm-cal-ev-actions">
+            <button type="button" class="btn-secondary" id="calEvCancel">취소</button>
+            <button type="button" class="btn-danger" id="calEvDelete" hidden>삭제</button>
+            <button type="submit" class="primary-btn" id="calEvSave">저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="cmToast" class="cm-toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+    <script src="review-templates.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
